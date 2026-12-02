@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
+    <title>Inzhu, наша история ♡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --pink: #e99ab5;
+            --rose: #b85f7e;
+            --ink: #563746;
+            --cream: #fff9f8;
+            --soft: #fce8ef;
+            --line: #f2cbd8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Manrope, sans-serif;
+            overflow-x: hidden
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif
+        }
+
+        .wrap {
+            width: min(1080px, calc(100% - 40px));
+            margin: auto
+        }
+
+        .topbar {
+            position: absolute;
+            z-index: 5;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            letter-spacing: 2px
+        }
+
+        .music {
+            border: 1px solid #ffffffa8;
+            background: #ffffff70;
+            color: #713e54;
+            border-radius: 30px;
+            padding: 10px 15px;
+            backdrop-filter: blur(10px)
+        }
+
+        .hero {
+            min-height: 760px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 40%, #fff 0, #ffeaf1 42%, #f7d4e1 100%);
+            padding: 120px 20px 80px
+        }
+
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            border: 1px solid #fff9;
+            border-radius: 50%;
+            width: 520px;
+            height: 520px;
+            left: -260px;
+            top: 20%;
+            box-shadow: 0 0 0 35px #ffffff20, 0 0 0 70px #ffffff14
+        }
+
+        .hero:after {
+            left: auto;
+            right: -300px;
+            top: -5%;
+            width: 650px;
+            height: 650px
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 760px
+        }
+
+        .eyebrow {
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 10px;
+            color: #a86a82
+        }
+
+        .hero h1 {
+            font: 500 clamp(64px, 12vw, 120px)/.88 'Cormorant Garamond', serif;
+            margin: 28px 0 18px;
+            color: #9e536e
+        }
+
+        .hero h1 em {
+            font-weight: 400;
+            color: #d88ba6
+        }
+
+        .hero p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #865d6d;
+            max-width: 480px;
+            margin: 24px auto
+        }
+
+        .date-pill {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid #e9b7c9;
+            border-radius: 40px;
+            padding: 11px 18px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #985c74;
+            background: #ffffff80
+        }
+
+        .heart {
+            color: #d77e9e
+        }
+
+        .scroll {
+            margin-top: 46px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #a86a82
+        }
+
+        .scroll span {
+            display: block;
+            font-size: 20px;
+            margin-top: 8px;
+            animation: bob 1.6s infinite
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(7px)
+            }
+        }
+
+        .section {
+            padding: 105px 0
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 48px
+        }
+
+        .kicker {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c17b95
+        }
+
+        .section h2 {
+            font: 500 clamp(42px, 7vw, 66px)/1 'Cormorant Garamond', serif;
+            margin: 13px 0;
+            color: #75485b
+        }
+
+        .sub {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #9c7a87;
+            max-width: 520px;
+            margin: 0 auto
+        }
+
+        .story {
+            background: #fffdfc
+        }
+
+        .timeline {
+            max-width: 760px;
+            margin: auto;
+            position: relative
+        }
+
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: #efc6d4
+        }
+
+        .moment {
+            width: 50%;
+            padding: 0 42px 48px 0;
+            position: relative
+        }
+
+        .moment:nth-child(even) {
+            margin-left: 50%;
+            padding: 0 0 48px 42px
+        }
+
+        .moment:after {
+            content: "♡";
+            position: absolute;
+            right: -11px;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff0f5;
+            color: #c77b97;
+            text-align: center;
+            line-height: 22px;
+            font-size: 13px
+        }
+
+        .moment:nth-child(even):after {
+            right: auto;
+            left: -11px
+        }
+
+        .moment small {
+            letter-spacing: 2px;
+            color: #c17b95;
+            font-size: 9px;
+            text-transform: uppercase
+        }
+
+        .moment h3 {
+            font: 600 29px 'Cormorant Garamond', serif;
+            margin: 8px 0
+        }
+
+        .moment p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #947784;
+            margin: 0
+        }
+
+        .memory-photo {
+            height: 150px;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #f7dbe5, #fceef2);
+            display: grid;
+            place-items: center;
+            color: #b4778e;
+            font-size: 12px;
+            overflow: hidden;
+            border: 1px solid #f3d5df
+        }
+
+        .memory-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .gallery {
+            background: #fff4f7
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .photo {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            background: #fff;
+            box-shadow: 0 10px 30px #9d64721a;
+            transform: rotate(var(--r));
+            padding: 10px;
+            transition: .3s;
+            cursor: pointer
+        }
+
+        .photo:hover {
+            transform: translateY(-7px) rotate(0deg)
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            object-position: center;
+            background: #fff8fa
+        }
+
+        .letter-section {
+            background: #fbeaf0
+        }
+
+        .letter {
+            max-width: 720px;
+            margin: auto;
+            background: #fffdfb;
+            padding: clamp(28px, 7vw, 68px);
+            box-shadow: 0 20px 60px #a45b7518;
+            position: relative;
+            border: 1px solid #f6dbe4
+        }
+
+        .letter:before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #f2d8e1;
+            pointer-events: none
+        }
+
+        .letter .salute {
+            font: italic 34px 'Cormorant Garamond', serif;
+            color: #b66e88
+        }
+
+        .letter p {
+            font: 19px/1.8 'Cormorant Garamond', serif;
+            color: #765363
+        }
+
+        .signature {
+            text-align: right;
+            font: italic 27px 'Cormorant Garamond', serif;
+            color: #b66e88;
+            margin-top: 28px
+        }
+
+        .reasons {
+            background: #fffdfc
+        }
+
+        .reason-count {
+            font: 500 15px 'Cormorant Garamond', serif;
+            color: #b97890;
+            margin-bottom: 24px
+        }
+
+        .reason-card {
+            max-width: 620px;
+            min-height: 220px;
+            margin: auto;
+            border: 1px solid #f0cbd8;
+            background: linear-gradient(145deg, #fff, #fff5f8);
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 35px;
+            box-shadow: 0 15px 45px #9d64720d
+        }
+
+        .reason-num {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #c17b95
+        }
+
+        .reason-text {
+            font: 500 clamp(27px, 5vw, 40px)/1.2 'Cormorant Garamond', serif;
+            color: #875268;
+            margin: 15px 0
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px
+        }
+
+        .pill {
+            border: 1px solid #dca9bb;
+            color: #985c74;
+            background: #fff;
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-size: 11px;
+            letter-spacing: 1px
+        }
+
+        .pill.primary {
+            background: #c77b97;
+            color: #fff;
+            border-color: #c77b97
+        }
+
+        .secret {
+            background: #fff0f5
+        }
+
+        .secret-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            max-width: 760px;
+            margin: auto
+        }
+
+        .secret-btn {
+            aspect-ratio: 1;
+            border: 1px solid #efc9d7;
+            background: #fff9fb;
+            border-radius: 8px;
+            color: #c27b96;
+            font: 35px 'Cormorant Garamond', serif;
+            transition: .25s
+        }
+
+        .secret-btn:hover {
+            background: #f9dce7;
+            transform: translateY(-4px)
+        }
+
+        .secret-btn.opened {
+            background: #fff;
+            color: #8a5369;
+            font: italic 14px 'Cormorant Garamond', serif;
+            padding: 10px
+        }
+
+        .future {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(130deg, #f8dce6, #fff4f7)
+        }
+
+        .future h2 {
+            font: 500 54px 'Cormorant Garamond', serif;
+            margin: 0 0 12px
+        }
+
+        .future p {
+            font: italic 22px 'Cormorant Garamond', serif;
+            color: #98677a
+        }
+
+        .footer {
+            text-align: center;
+            padding: 35px;
+            color: #b18a98;
+            font-size: 10px;
+            letter-spacing: 2px
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: #57364680;
+            display: none;
+            place-items: center;
+            padding: 20px;
+            z-index: 20;
+            backdrop-filter: blur(5px)
+        }
+
+        .modal.show {
+            display: grid
+        }
+
+        .modal-box {
+            background: #fff8fa;
+            padding: 38px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #f0cbd8;
+            position: relative
+        }
+
+        .modal-box h3 {
+            font: italic 36px 'Cormorant Garamond', serif;
+            color: #a75f7b
+        }
+
+        .modal-box p {
+            font: 17px/1.7 'Cormorant Garamond', serif
+        }
+
+        .close {
+            position: absolute;
+            right: 12px;
+            top: 8px;
+            border: 0;
+            background: none;
+            color: #a75f7b;
+            font-size: 24px
+        }
+
+        @media(max-width:650px) {
+            .hero {
+                min-height: 690px
+            }
+
+            .topbar {
+                padding: 16px 0
+            }
+
+            .brand {
+                font-size: 21px
+            }
+
+            .section {
+                padding: 75px 0
+            }
+
+            .timeline:before {
+                left: 10px
+            }
+
+            .moment,
+            .moment:nth-child(even) {
+                width: 100%;
+                margin: 0;
+                padding: 0 0 38px 38px
+            }
+
+            .moment:after,
+            .moment:nth-child(even):after {
+                left: 0;
+                right: auto
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px
+            }
+
+            .photo {
+                padding: 7px
+            }
+
+            .photo img {
+                height: 220px
+            }
+
+            .secret-grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .future h2 {
+                font-size: 43px
+            }
+
+            .letter p {
+                font-size: 17px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar wrap">
+        <div class="brand">для Inzhu <span class="heart">♡</span></div><button class="music" id="musicBtn">♫ Включить
+            музыку</button>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="eyebrow">маленькая история о большой любви</div>
+            <h1>Inzhu,<br><em>ты — моё</em><br>счастье.</h1>
+            <p>Один год. Тысячи улыбок. Миллион маленьких моментов, которые я хочу помнить всегда.</p>
+            <div class="date-pill"><span>♡</span> НАШ ПЕРВЫЙ ГОД <span>♡</span></div>
+            <div class="scroll">ЛИСТАЙ НИЖЕ<span>⌄</span></div>
+        </div>
+    </section>
+    <section class="section story">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="kicker">глава первая</div>
+                <h2>Как всё начиналось</h2>
+                <p class="sub">У каждой красивой истории есть начало. И я счастлив, что наша история — вместе.</p>
+            </div>
+            <div class="timeline">
+                <article class="moment"><small>самое начало</small>
+                    <h3>День, когда всё изменилось</h3>
+                    <p>Наша первая встреча была случайной,на работе,ты думала,что я идиот,а так и есть))).</p>
+                    <div class="memory-photo">♡ </div>
+                </article>
+                <article class="moment"><small>первые моменты</small>
+                    <h3>Улыбки и бабочки</h3>
+                    <p>Время проводимое с тобой всегда проходило быстро,если бы мы могли остановить время,мы бы его
+                        остановили бы его сразу,но не стали бы теми кто мы есть сейчас друг другу.
+                    </p>
+                    <div class="memory-photo">♡ </div>
+                </article>
+                <article class="moment"><small>наша дата</small>
+                    <h3>Мы стали «нами»</h3>
+                    <p>9 Декабря,день когда мы начали встречаться,и буквально недавно я сделал тебе предложение на
+                        которое ты ответила ДА.УУУУ как я рад был и до сих пор рад</p>
+                    <div class="memory-photo">♡ </div>
+                </article>
+                <article class="moment"><small>сегодня</small>
+                    <h3>И я всё ещё выбираю тебя</h3>
+                    <p>Мы создали столько воспоминаний — и впереди ещё целая жизнь маленьких и больших приключений.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    <section class="section gallery">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="kicker">наши мгновения</div>
+                <h2>Маленькая фотогалерея</h2>
+                <p class="sub">Самые обычные дни становятся особенными, когда в них есть ты.</p>
+            </div>
+            <div class="gallery-grid">
+                <button class="photo" style="--r:-2deg" type="button"><img src="фотки/photo_7_2026-12-01_10-04-00.jpg"
+                        alt="Наше совместное фото"></button>
+                <button class="photo" style="--r:2deg" type="button"><img src="фотки/photo_23_2026-12-01_10-04-00.jpg"
+                        alt="Наше совместное фото"></button>
+                <button class="photo" style="--r:-1deg" type="button"><img src="фотки/photo_4_2026-12-01_10-04-00.jpg"
+                        alt="Наше совместное фото"></button>
+                <button class="photo" style="--r:1deg" type="button"><img src="фотки/photo_14_2026-12-01_10-04-00.jpg"
+                        alt="Наше совместное фото"></button>
+                <button class="photo" style="--r:-2deg" type="button"><img src="фотки/photo_19_2026-12-01_10-04-00.jpg"
+                        alt="Наше совместное фото"></button>
+                <button class="photo" style="--r:2deg" type="button"><img src="фотки/photo_25_2026-12-01_10-04-00.jpg"
+                        alt="Наше совместное фото"></button>
+    </section>
+    <section class="section letter-section">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="kicker">несколько важных слов</div>
+                <h2>Письмо для тебя</h2>
+            </div>
+            <div class="letter">
+                <div class="salute">Моя дорогая Inzhu,</div>
+                <p>Я не знаю, можно ли уместить целый год счастья в несколько предложений. Но я хочу попробовать.</p>
+                <p>Спасибо тебе за твою улыбку, за тепло, за нежность и за то, что рядом с тобой даже самые простые дни
+                    становятся особенными. Спасибо за каждое объятие, каждый разговор, каждую смешную мелочь и каждый
+                    момент, который теперь хочется бережно хранить.</p>
+                <p>Я не обещаю, что каждый день будет идеальным. Но обещаю стараться, слышать тебя, поддерживать,
+                    радовать и снова и снова выбирать нас.</p>
+                <p>Этот сайт — маленькая часть того, что я чувствую. Самое главное не поместится ни на одной странице:
+                    ты очень дорога мне.</p>
+                <p>С первой годовщиной нас. Пусть это будет только первая глава нашей большой истории.</p>
+                <div class="signature">Всегда твой ♡</div>
+            </div>
+        </div>
+    </section>
+    <section class="section reasons">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="kicker">и это только начало</div>
+                <h2>100 причин любить тебя</h2>
+                <p class="sub">На самом деле их гораздо больше. Но давай начнём со ста.</p>
+            </div>
+            <div class="reason-count" id="reasonCount" style="text-align:center">ПРИЧИНА 1 ИЗ 100</div>
+            <div class="reason-card">
+                <div>
+                    <div class="reason-num">№ <span id="reasonNum">01</span></div>
+                    <div class="reason-text" id="reasonText">Потому что твоя улыбка делает мой день светлее.</div>
+                    <div class="heart" style="font-size:22px">♡</div>
+                </div>
+            </div>
+            <div class="controls"><button class="pill" id="prevReason">← Назад</button><button class="pill primary"
+                    id="nextReason">Следующая причина →</button></div>
+        </div>
+    </section>
+    <section class="section secret">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="kicker">только для тебя</div>
+                <h2>Секретные послания</h2>
+                <p class="sub">Нажми на сердечки. В каждом спрятано кое-что от меня.</p>
+            </div>
+            <div class="secret-grid" id="secretGrid"></div>
+        </div>
+    </section>
+    <section class="future">
+        <div class="wrap">
+            <div style="font-size:30px;color:#c77b97">♡</div>
+            <h2>Это только первая глава</h2>
+            <p>Впереди — ещё столько всего прекрасного. Главное, что мы вместе.</p>
+            <div style="font-size:30px;color:#c77b97">∞</div>
+        </div>
+    </section>
+    <footer class="footer">СДЕЛАНО С ЛЮБОВЬЮ ДЛЯ INZHU · ♡</footer>
+    <div class="modal" id="modal">
+        <div class="modal-box"><button class="close" id="closeModal">×</button>
+            <div class="heart" style="font-size:30px">♡</div>
+            <h3>Маленький секрет</h3>
+            <p id="modalText"></p><button class="pill primary" id="okModal">Забрать с собой ♡</button>
+        </div>
+    </div>
+    <audio id="anniversarySong" src="Abzal_Uteshov_Darumenim.mp3" preload="auto" loop></audio>
+    <script>
+        const reasons = [
+            "Потому что твоя улыбка делает мой день светлее.", "Потому что рядом с тобой я могу быть собой.", "Потому что твой смех — один из моих любимых звуков.", "Потому что ты умеешь превращать обычное в особенное.", "Потому что мне хочется рассказывать тебе всё.", "Потому что твои объятия — моё любимое место.", "Потому что ты красивая, даже когда сама этого не замечаешь.", "Потому что с тобой время летит незаметно.", "Потому что ты вдохновляешь меня становиться лучше.", "Потому что ты — это ты, и этого достаточно.",
+            "За твой взгляд.", "За твою нежность.", "За твой голос.", "За наши глупые шутки.", "За наши долгие разговоры.", "За то, как ты произносишь моё имя.", "За каждое «доброе утро».", "За каждое «спокойной ночи».", "За то, как ты радуешься мелочам.", "За то, что с тобой уютно даже в тишине.",
+            "Потому что ты делаешь мир добрее.", "Потому что я скучаю по тебе даже после встречи.", "Потому что мне нравится держать тебя за руку.", "Потому что ты умеешь поддержать.", "Потому что с тобой хочется мечтать.", "Потому что ты мой любимый человек.", "Потому что я люблю смотреть на тебя.", "Потому что ты даришь мне спокойствие.", "Потому что с тобой хочется пробовать новое.", "Потому что ты — моя радость.",
+            "За каждый наш совместный момент.", "За твою искренность.", "За твою заботу.", "За твою милую привычку улыбаться.", "За то, что ты рядом.", "За то, что ты веришь в меня.", "За наши воспоминания.", "За наши маленькие традиции.", "За твоё большое сердце.", "За то, что мы — это мы.",
+            "Потому что ты делаешь меня счастливее.", "Потому что мне нравится узнавать тебя снова и снова.", "Потому что я хочу быть рядом в важные дни.", "Потому что я хочу быть рядом в самые обычные дни.", "Потому что ты умеешь удивлять.", "Потому что ты неповторимая.", "Потому что мне нравится заботиться о тебе.", "Потому что я горжусь тобой.", "Потому что твои мечты важны для меня.", "Потому что я хочу исполнять их вместе с тобой.",
+            "За тепло твоих рук.", "За нежность твоих поцелуев.", "За то, как ты смотришь на меня.", "За твою доброту.", "За твою смелость.", "За твою индивидуальность.", "За то, что ты не похожа ни на кого.", "За то, что ты умеешь быть настоящей.", "За то, что с тобой я чувствую себя дома.", "За то, что каждый день с тобой — подарок.",
+            "Потому что я выбираю тебя.", "Потому что я верю в нас.", "Потому что хочу ещё тысячу свиданий.", "Потому что хочу увидеть с тобой новые места.", "Потому что хочу встречать с тобой рассветы.", "Потому что хочу делить с тобой радость.", "Потому что хочу поддерживать тебя в трудные дни.", "Потому что хочу смеяться с тобой до слёз.", "Потому что хочу создавать новые воспоминания.", "Потому что наша история мне очень дорога.",
+            "За то, что ты умеешь сделать день лучше одним сообщением.", "За твою непосредственность.", "За твою красоту изнутри и снаружи.", "За то, что ты мой самый приятный сюрприз.", "За то, что рядом с тобой хочется замедлиться.", "За то, что ты умеешь вдохновлять.", "За твоё терпение.", "За твою ласку.", "За то, что ты делаешь «вместе» таким важным словом.", "За то, что ты — моя Inzhu.",
+            "Потому что впереди у нас ещё столько историй.", "Потому что я хочу узнавать все твои стороны.", "Потому что мне важно твоё счастье.", "Потому что я хочу быть твоей поддержкой.", "Потому что с тобой даже дождливый день красивый.", "Потому что ты умеешь быть моим солнцем.", "Потому что я люблю наши маленькие миры.", "Потому что каждый день нахожу в тебе что-то новое.", "Потому что ты стала частью моих самых тёплых мыслей.", "Потому что я хочу беречь то, что у нас есть.",
+            "Потому что ты — моё любимое «сегодня».", "Потому что с тобой хочется планировать завтра.", "Потому что ты делаешь мою жизнь ярче.", "Потому что я благодарен за нашу встречу.", "Потому что это ты. Всегда ты. ♡"
+        ];
+        let current = 0; function renderReason() { document.getElementById('reasonNum').textContent = String(current + 1).padStart(2, '0'); document.getElementById('reasonCount').textContent = `ПРИЧИНА ${current + 1} ИЗ 100`; document.getElementById('reasonText').textContent = reasons[current] }
+        document.getElementById('nextReason').onclick = () => { current = (current + 1) % 100; renderReason() }; document.getElementById('prevReason').onclick = () => { current = (current + 99) % 100; renderReason() };
+        const secrets = ["Ты — моё любимое совпадение.", "Если бы можно было прожить год заново, я бы снова выбрал тебя.", "Ты красивее всех моих любимых закатов.", "Я надеюсь, ты сейчас улыбаешься.", "Моё сердце каждый раз радуется, когда видит твоё имя.", "Обними меня мысленно. Я обнимаю тебя в ответ.", "Я верю во все наши завтра.", "Спасибо, что ты есть, Inzhu.", "Ты — мой самый любимый человек.", "Я люблю тебя больше, чем помещается в этом сайте.", "Хочу ещё миллион маленьких моментов с тобой.", "Ты дома там, где ты рядом."];
+        const grid = document.getElementById('secretGrid'), modal = document.getElementById('modal'); secrets.forEach((s, i) => { let b = document.createElement('button'); b.className = 'secret-btn'; b.textContent = '♡'; b.setAttribute('aria-label', 'Открыть послание ' + (i + 1)); b.onclick = () => { if (!b.classList.contains('opened')) { b.classList.add('opened'); b.textContent = 'открыто'; document.getElementById('modalText').textContent = s; modal.classList.add('show') } }; grid.appendChild(b) });
+        function closeModal() { modal.classList.remove('show') } document.getElementById('closeModal').onclick = closeModal; document.getElementById('okModal').onclick = closeModal; modal.onclick = e => { if (e.target === modal) closeModal() };
+        function photoHint(btn) { alert('Здесь будет ваше настоящее фото ♡\\n\\nВ HTML найди подпись «Ваше фото» и замени placeholder на: <img src=\"photo1.jpg\" alt=\"Наше фото\">. Положи фото рядом с файлом сайта.'); }
+        document.addEventListener('DOMContentLoaded', function () {
+            const musicBtn = document.getElementById('musicBtn');
+            const song = document.getElementById('anniversarySong');
+
+            if (!musicBtn || !song) {
+                console.error('Не найдена кнопка музыки или аудиофайл.');
+                return;
+            }
+
+            musicBtn.addEventListener('click', async function () {
+                if (song.paused) {
+                    try {
+                        await song.play();
+                        musicBtn.textContent = '♫ Выключить музыку';
+                    } catch (error) {
+                        console.error('Ошибка воспроизведения:', error);
+                        alert('Не удалось включить песню. Проверь, что MP3-файл лежит рядом с index.html и называется Sadraddin_-_Bolme_81542220.mp3');
+                    }
+                } else {
+                    song.pause();
+                    musicBtn.textContent = '♫ Включить музыку';
+                }
+            });
+
+            song.addEventListener('ended', function () {
+                musicBtn.textContent = '♫ Включить музыку';
+            });
+        });
+    </script>
+</body>
+
+</html>
